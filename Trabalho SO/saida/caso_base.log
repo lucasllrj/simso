@@ -1,0 +1,199 @@
+
+===== FIFO / FCFS (nao preemptivo) =====
+[t=   0] P1 chegou
+[t=   0] P1 entra na CPU (faltam 5)
+[t=   1] P2 chegou
+[t=   3] P3 chegou
+[t=   5] P1 terminou (deadline OK)
+[t=   5] troca de contexto P1 -> P2 (1 u.t.)
+[t=   6] P2 entra na CPU (faltam 4)
+[t=  10] P2 terminou (deadline OK)
+[t=  10] troca de contexto P2 -> P3 (1 u.t.)
+[t=  11] P3 entra na CPU (faltam 2)
+[t=  13] P3 terminou (deadline OK)
+
+id    chegada execucao deadline prioridade  inicio(s)            termino espera turnaround deadline_ok
+P1          0        5        8          2  0                          5      0          5         sim
+P2          1        4       12          1  6                         10      5          9         sim
+P3          3        2       20          3  11                        13      8         10         sim
+
+Turnaround medio: 8.00 | Espera media: 4.33 | Throughput: 0.2308 proc/u.t.
+CPU ociosa: 15.38% | Trocas de contexto: 2 | Preempcoes: 0 | Deadlines estourados: 0 de 3
+
+===== SJF - Shortest Job First (nao preemptivo) =====
+[t=   0] P1 chegou
+[t=   0] P1 entra na CPU (faltam 5)
+[t=   1] P2 chegou
+[t=   3] P3 chegou
+[t=   5] P1 terminou (deadline OK)
+[t=   5] troca de contexto P1 -> P3 (1 u.t.)
+[t=   6] P3 entra na CPU (faltam 2)
+[t=   8] P3 terminou (deadline OK)
+[t=   8] troca de contexto P3 -> P2 (1 u.t.)
+[t=   9] P2 entra na CPU (faltam 4)
+[t=  13] P2 terminou (ESTOUROU o deadline 12)
+
+id    chegada execucao deadline prioridade  inicio(s)            termino espera turnaround deadline_ok
+P1          0        5        8          2  0                          5      0          5         sim
+P2          1        4       12          1  9                         13      8         12         NAO
+P3          3        2       20          3  6                          8      3          5         sim
+
+Turnaround medio: 7.33 | Espera media: 3.67 | Throughput: 0.2308 proc/u.t.
+CPU ociosa: 15.38% | Trocas de contexto: 2 | Preempcoes: 0 | Deadlines estourados: 1 de 3
+
+===== Round-Robin (preemptivo) =====
+[t=   0] P1 chegou
+[t=   0] P1 entra na CPU (faltam 5)
+[t=   1] P2 chegou
+[t=   2] P1 preemptado (faltam 3)
+[t=   2] troca de contexto P1 -> P2 (1 u.t.)
+[t=   3] P2 entra na CPU (faltam 4)
+[t=   3] P3 chegou
+[t=   5] P2 preemptado (faltam 2)
+[t=   5] troca de contexto P2 -> P1 (1 u.t.)
+[t=   6] P1 entra na CPU (faltam 3)
+[t=   8] P1 preemptado (faltam 1)
+[t=   8] troca de contexto P1 -> P3 (1 u.t.)
+[t=   9] P3 entra na CPU (faltam 2)
+[t=  11] P3 terminou (deadline OK)
+[t=  11] troca de contexto P3 -> P2 (1 u.t.)
+[t=  12] P2 entra na CPU (faltam 2)
+[t=  14] P2 terminou (ESTOUROU o deadline 12)
+[t=  14] troca de contexto P2 -> P1 (1 u.t.)
+[t=  15] P1 entra na CPU (faltam 1)
+[t=  16] P1 terminou (ESTOUROU o deadline 8)
+
+id    chegada execucao deadline prioridade  inicio(s)            termino espera turnaround deadline_ok
+P1          0        5        8          2  0,6,15                    16     11         16         NAO
+P2          1        4       12          1  3,12                      14      9         13         NAO
+P3          3        2       20          3  9                         11      6          8         sim
+
+Turnaround medio: 12.33 | Espera media: 8.67 | Throughput: 0.1875 proc/u.t.
+CPU ociosa: 31.25% | Trocas de contexto: 5 | Preempcoes: 3 | Deadlines estourados: 2 de 3
+
+===== Prioridades (preemptivo) =====
+[t=   0] P1 chegou
+[t=   0] P1 entra na CPU (faltam 5)
+[t=   1] P2 chegou
+[t=   1] P1 preemptado (faltam 4)
+[t=   1] troca de contexto P1 -> P2 (1 u.t.)
+[t=   2] P2 entra na CPU (faltam 4)
+[t=   3] P3 chegou
+[t=   6] P2 terminou (deadline OK)
+[t=   6] troca de contexto P2 -> P1 (1 u.t.)
+[t=   7] P1 entra na CPU (faltam 4)
+[t=  11] P1 terminou (ESTOUROU o deadline 8)
+[t=  11] troca de contexto P1 -> P3 (1 u.t.)
+[t=  12] P3 entra na CPU (faltam 2)
+[t=  14] P3 terminou (deadline OK)
+
+id    chegada execucao deadline prioridade  inicio(s)            termino espera turnaround deadline_ok
+P1          0        5        8          2  0,7                       11      6         11         NAO
+P2          1        4       12          1  2                          6      1          5         sim
+P3          3        2       20          3  12                        14      9         11         sim
+
+Turnaround medio: 9.00 | Espera media: 5.33 | Throughput: 0.2143 proc/u.t.
+CPU ociosa: 21.43% | Trocas de contexto: 3 | Preempcoes: 1 | Deadlines estourados: 1 de 3
+
+===== EDF - Earliest Deadline First (preemptivo) =====
+[t=   0] P1 chegou
+[t=   0] P1 entra na CPU (faltam 5)
+[t=   1] P2 chegou
+[t=   3] P3 chegou
+[t=   5] P1 terminou (deadline OK)
+[t=   5] troca de contexto P1 -> P2 (1 u.t.)
+[t=   6] P2 entra na CPU (faltam 4)
+[t=  10] P2 terminou (deadline OK)
+[t=  10] troca de contexto P2 -> P3 (1 u.t.)
+[t=  11] P3 entra na CPU (faltam 2)
+[t=  13] P3 terminou (deadline OK)
+
+id    chegada execucao deadline prioridade  inicio(s)            termino espera turnaround deadline_ok
+P1          0        5        8          2  0                          5      0          5         sim
+P2          1        4       12          1  6                         10      5          9         sim
+P3          3        2       20          3  11                        13      8         10         sim
+
+Turnaround medio: 8.00 | Espera media: 4.33 | Throughput: 0.2308 proc/u.t.
+CPU ociosa: 15.38% | Trocas de contexto: 2 | Preempcoes: 0 | Deadlines estourados: 0 de 3
+
+===== CFS-Sim - Completely Fair Scheduler simplificado =====
+[t=   0] P1 chegou
+[t=   0] P1 entra na CPU (faltam 5)
+[t=   1] P2 chegou
+[t=   1] P1 preemptado (faltam 4)
+[t=   1] troca de contexto P1 -> P2 (1 u.t.)
+[t=   2] P2 entra na CPU (faltam 4)
+[t=   3] P3 chegou
+[t=   3] P2 preemptado (faltam 3)
+[t=   3] troca de contexto P2 -> P1 (1 u.t.)
+[t=   4] P1 entra na CPU (faltam 4)
+[t=   5] P1 preemptado (faltam 3)
+[t=   5] troca de contexto P1 -> P2 (1 u.t.)
+[t=   6] P2 entra na CPU (faltam 3)
+[t=   7] P2 preemptado (faltam 2)
+[t=   7] troca de contexto P2 -> P1 (1 u.t.)
+[t=   8] P1 entra na CPU (faltam 3)
+[t=   9] P1 preemptado (faltam 2)
+[t=   9] troca de contexto P1 -> P2 (1 u.t.)
+[t=  10] P2 entra na CPU (faltam 2)
+[t=  11] P2 preemptado (faltam 1)
+[t=  11] troca de contexto P2 -> P3 (1 u.t.)
+[t=  12] P3 entra na CPU (faltam 2)
+[t=  13] P3 preemptado (faltam 1)
+[t=  13] troca de contexto P3 -> P1 (1 u.t.)
+[t=  14] P1 entra na CPU (faltam 2)
+[t=  15] P1 preemptado (faltam 1)
+[t=  15] troca de contexto P1 -> P2 (1 u.t.)
+[t=  16] P2 entra na CPU (faltam 1)
+[t=  17] P2 terminou (ESTOUROU o deadline 12)
+[t=  17] troca de contexto P2 -> P3 (1 u.t.)
+[t=  18] P3 entra na CPU (faltam 1)
+[t=  19] P3 terminou (deadline OK)
+[t=  19] troca de contexto P3 -> P1 (1 u.t.)
+[t=  20] P1 entra na CPU (faltam 1)
+[t=  21] P1 terminou (ESTOUROU o deadline 8)
+
+id    chegada execucao deadline prioridade  inicio(s)            termino espera turnaround deadline_ok
+P1          0        5        8          2  0,4,8,14,20               21     16         21         NAO
+P2          1        4       12          1  2,6,10,16                 17     12         16         NAO
+P3          3        2       20          3  12,18                     19     14         16         sim
+
+Turnaround medio: 17.67 | Espera media: 14.00 | Throughput: 0.1429 proc/u.t.
+CPU ociosa: 47.62% | Trocas de contexto: 10 | Preempcoes: 8 | Deadlines estourados: 2 de 3
+
+===== Autoral - EAU (Escalonador Adaptativo por Urgencia) =====
+[t=   0] P1 chegou
+[t=   0] P1 entra na CPU (faltam 5)
+[t=   1] P2 chegou
+[t=   3] P3 chegou
+[t=   4] P1 preemptado (faltam 1)
+[t=   4] troca de contexto P1 -> P2 (1 u.t.)
+[t=   5] P2 entra na CPU (faltam 4)
+[t=   7] P2 preemptado (faltam 2)
+[t=   7] troca de contexto P2 -> P1 (1 u.t.)
+[t=   8] P1 entra na CPU (faltam 1)
+[t=   9] P1 terminou (ESTOUROU o deadline 8)
+[t=   9] troca de contexto P1 -> P2 (1 u.t.)
+[t=  10] P2 entra na CPU (faltam 2)
+[t=  12] P2 terminou (deadline OK)
+[t=  12] troca de contexto P2 -> P3 (1 u.t.)
+[t=  13] P3 entra na CPU (faltam 2)
+[t=  15] P3 terminou (deadline OK)
+
+id    chegada execucao deadline prioridade  inicio(s)            termino espera turnaround deadline_ok
+P1          0        5        8          2  0,8                        9      4          9         NAO
+P2          1        4       12          1  5,10                      12      7         11         sim
+P3          3        2       20          3  13                        15     10         12         sim
+
+Turnaround medio: 10.67 | Espera media: 7.00 | Throughput: 0.2000 proc/u.t.
+CPU ociosa: 26.67% | Trocas de contexto: 4 | Preempcoes: 2 | Deadlines estourados: 1 de 3
+
+================ COMPARATIVO ================
+alg      turnaround   espera throughput   ociosa  trocas preempcoes estouros
+FCFS           8.00     4.33     0.2308   15.38%       2          0      0/3
+SJF            7.33     3.67     0.2308   15.38%       2          0      1/3
+RR            12.33     8.67     0.1875   31.25%       5          3      2/3
+PRIO           9.00     5.33     0.2143   21.43%       3          1      1/3
+EDF            8.00     4.33     0.2308   15.38%       2          0      0/3
+CFS           17.67    14.00     0.1429   47.62%      10          8      2/3
+AUTORAL       10.67     7.00     0.2000   26.67%       4          2      1/3

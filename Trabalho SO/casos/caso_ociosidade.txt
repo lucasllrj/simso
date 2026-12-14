@@ -1,0 +1,9 @@
+# Caso com ociosidade: processos chegam espacados (testa CPU ociosa)
+quantum 2
+sobrecarga 1
+seed 42
+#         id  chegada  execucao  deadline  prioridade
+processo  P1  0        3         6         2
+processo  P2  7        2         11        1
+processo  P3  15       4         22        3
+processo  P4  16       2         20        1

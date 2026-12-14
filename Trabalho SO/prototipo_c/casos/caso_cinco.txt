@@ -1,0 +1,10 @@
+# Cinco processos, quantum 3
+quantum 3
+sobrecarga 1
+seed 7
+#         id  chegada  execucao  deadline  prioridade
+processo  A   0        6         15        3
+processo  B   2        2         6         1
+processo  C   4        4         14        2
+processo  D   6        1         9         4
+processo  E   8        3         20        2

@@ -1,0 +1,8 @@
+# Processos chegam espacados: testa a CPU ociosa
+quantum 2
+sobrecarga 1
+seed 42
+#         id  chegada  execucao  deadline  prioridade
+processo  P1  0        3         5         2
+processo  P2  6        2         10        1
+processo  P3  12       4         15        3

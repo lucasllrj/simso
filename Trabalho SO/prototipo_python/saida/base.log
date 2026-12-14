@@ -1,0 +1,231 @@
+===== FIFO / FCFS (não preemptivo) =====
+t=   0  P1 chegou
+t=   0  P1 entra na CPU (faltam 5)
+t=   1  P2 chegou
+t=   3  P3 chegou
+t=   5  P1 terminou (deadline OK)
+t=   5  troca de contexto P1 -> P2
+t=   6  P2 entra na CPU (faltam 4)
+t=  10  P2 terminou (deadline OK)
+t=  10  troca de contexto P2 -> P3
+t=  11  P3 entra na CPU (faltam 2)
+t=  13  P3 terminou (deadline OK)
+
+id     cheg exec dead prio  inicio(s)        term  esp turn  deadline_ok?
+P1        0    5    8    2  0                   5    0    5  sim
+P2        1    4   12    1  6                  10    5    9  sim
+P3        3    2   20    3  11                 13    8   10  sim
+
+turnaround medio   : 8.00
+espera media       : 4.33
+throughput         : 0.231 processos/u.t.
+CPU ociosa         : 15.4% (inclui sobrecarga)
+trocas de contexto : 2
+preempcoes         : 0
+deadlines estourados: 0
+tempo total        : 13 u.t.
+
+===== SJF - Shortest Job First (não preemptivo) =====
+t=   0  P1 chegou
+t=   0  P1 entra na CPU (faltam 5)
+t=   1  P2 chegou
+t=   3  P3 chegou
+t=   5  P1 terminou (deadline OK)
+t=   5  troca de contexto P1 -> P3
+t=   6  P3 entra na CPU (faltam 2)
+t=   8  P3 terminou (deadline OK)
+t=   8  troca de contexto P3 -> P2
+t=   9  P2 entra na CPU (faltam 4)
+t=  13  P2 terminou (ESTOUROU o deadline 12)
+
+id     cheg exec dead prio  inicio(s)        term  esp turn  deadline_ok?
+P1        0    5    8    2  0                   5    0    5  sim
+P2        1    4   12    1  9                  13    8   12  NAO (estourou)
+P3        3    2   20    3  6                   8    3    5  sim
+
+turnaround medio   : 7.33
+espera media       : 3.67
+throughput         : 0.231 processos/u.t.
+CPU ociosa         : 15.4% (inclui sobrecarga)
+trocas de contexto : 2
+preempcoes         : 0
+deadlines estourados: 1
+tempo total        : 13 u.t.
+
+===== Round-Robin (preemptivo, quantum fixo) =====
+t=   0  P1 chegou
+t=   0  P1 entra na CPU (faltam 5)
+t=   1  P2 chegou
+t=   2  P1 preemptado (faltam 3)
+t=   2  troca de contexto P1 -> P2
+t=   3  P2 entra na CPU (faltam 4)
+t=   3  P3 chegou
+t=   5  P2 preemptado (faltam 2)
+t=   5  troca de contexto P2 -> P1
+t=   6  P1 entra na CPU (faltam 3)
+t=   8  P1 preemptado (faltam 1)
+t=   8  troca de contexto P1 -> P3
+t=   9  P3 entra na CPU (faltam 2)
+t=  11  P3 terminou (deadline OK)
+t=  11  troca de contexto P3 -> P2
+t=  12  P2 entra na CPU (faltam 2)
+t=  14  P2 terminou (ESTOUROU o deadline 12)
+t=  14  troca de contexto P2 -> P1
+t=  15  P1 entra na CPU (faltam 1)
+t=  16  P1 terminou (ESTOUROU o deadline 8)
+
+id     cheg exec dead prio  inicio(s)        term  esp turn  deadline_ok?
+P1        0    5    8    2  0,6,15             16   11   16  NAO (estourou)
+P2        1    4   12    1  3,12               14    9   13  NAO (estourou)
+P3        3    2   20    3  9                  11    6    8  sim
+
+turnaround medio   : 12.33
+espera media       : 8.67
+throughput         : 0.188 processos/u.t.
+CPU ociosa         : 31.2% (inclui sobrecarga)
+trocas de contexto : 5
+preempcoes         : 3
+deadlines estourados: 2
+tempo total        : 16 u.t.
+
+===== Prioridades (preemptivo) =====
+t=   0  P1 chegou
+t=   0  P1 entra na CPU (faltam 5)
+t=   1  P2 chegou
+t=   1  P1 preemptado (faltam 4)
+t=   1  troca de contexto P1 -> P2
+t=   2  P2 entra na CPU (faltam 4)
+t=   3  P3 chegou
+t=   6  P2 terminou (deadline OK)
+t=   6  troca de contexto P2 -> P1
+t=   7  P1 entra na CPU (faltam 4)
+t=  11  P1 terminou (ESTOUROU o deadline 8)
+t=  11  troca de contexto P1 -> P3
+t=  12  P3 entra na CPU (faltam 2)
+t=  14  P3 terminou (deadline OK)
+
+id     cheg exec dead prio  inicio(s)        term  esp turn  deadline_ok?
+P1        0    5    8    2  0,7                11    6   11  NAO (estourou)
+P2        1    4   12    1  2                   6    1    5  sim
+P3        3    2   20    3  12                 14    9   11  sim
+
+turnaround medio   : 9.00
+espera media       : 5.33
+throughput         : 0.214 processos/u.t.
+CPU ociosa         : 21.4% (inclui sobrecarga)
+trocas de contexto : 3
+preempcoes         : 1
+deadlines estourados: 1
+tempo total        : 14 u.t.
+
+===== EDF - Earliest Deadline First (preemptivo) =====
+t=   0  P1 chegou
+t=   0  P1 entra na CPU (faltam 5)
+t=   1  P2 chegou
+t=   3  P3 chegou
+t=   5  P1 terminou (deadline OK)
+t=   5  troca de contexto P1 -> P2
+t=   6  P2 entra na CPU (faltam 4)
+t=  10  P2 terminou (deadline OK)
+t=  10  troca de contexto P2 -> P3
+t=  11  P3 entra na CPU (faltam 2)
+t=  13  P3 terminou (deadline OK)
+
+id     cheg exec dead prio  inicio(s)        term  esp turn  deadline_ok?
+P1        0    5    8    2  0                   5    0    5  sim
+P2        1    4   12    1  6                  10    5    9  sim
+P3        3    2   20    3  11                 13    8   10  sim
+
+turnaround medio   : 8.00
+espera media       : 4.33
+throughput         : 0.231 processos/u.t.
+CPU ociosa         : 15.4% (inclui sobrecarga)
+trocas de contexto : 2
+preempcoes         : 0
+deadlines estourados: 0
+tempo total        : 13 u.t.
+
+===== CFS-Sim - Completely Fair Scheduler simplificado =====
+t=   0  P1 chegou
+t=   0  P1 entra na CPU (faltam 5)
+t=   1  P2 chegou
+t=   1  P1 preemptado (faltam 4)
+t=   1  troca de contexto P1 -> P2
+t=   2  P2 entra na CPU (faltam 4)
+t=   3  P3 chegou
+t=   3  P2 preemptado (faltam 3)
+t=   3  troca de contexto P2 -> P1
+t=   4  P1 entra na CPU (faltam 4)
+t=   5  P1 preemptado (faltam 3)
+t=   5  troca de contexto P1 -> P2
+t=   6  P2 entra na CPU (faltam 3)
+t=   7  P2 preemptado (faltam 2)
+t=   7  troca de contexto P2 -> P1
+t=   8  P1 entra na CPU (faltam 3)
+t=   9  P1 preemptado (faltam 2)
+t=   9  troca de contexto P1 -> P2
+t=  10  P2 entra na CPU (faltam 2)
+t=  11  P2 preemptado (faltam 1)
+t=  11  troca de contexto P2 -> P3
+t=  12  P3 entra na CPU (faltam 2)
+t=  13  P3 preemptado (faltam 1)
+t=  13  troca de contexto P3 -> P1
+t=  14  P1 entra na CPU (faltam 2)
+t=  15  P1 preemptado (faltam 1)
+t=  15  troca de contexto P1 -> P2
+t=  16  P2 entra na CPU (faltam 1)
+t=  17  P2 terminou (ESTOUROU o deadline 12)
+t=  17  troca de contexto P2 -> P3
+t=  18  P3 entra na CPU (faltam 1)
+t=  19  P3 terminou (deadline OK)
+t=  19  troca de contexto P3 -> P1
+t=  20  P1 entra na CPU (faltam 1)
+t=  21  P1 terminou (ESTOUROU o deadline 8)
+
+id     cheg exec dead prio  inicio(s)        term  esp turn  deadline_ok?
+P1        0    5    8    2  0,4,8,14,20        21   16   21  NAO (estourou)
+P2        1    4   12    1  2,6,10,16          17   12   16  NAO (estourou)
+P3        3    2   20    3  12,18              19   14   16  sim
+
+turnaround medio   : 17.67
+espera media       : 14.00
+throughput         : 0.143 processos/u.t.
+CPU ociosa         : 47.6% (inclui sobrecarga)
+trocas de contexto : 10
+preempcoes         : 8
+deadlines estourados: 2
+tempo total        : 21 u.t.
+
+===== Autoral - EAU (Escalonador Adaptativo por Urgência) =====
+t=   0  P1 chegou
+t=   0  P1 entra na CPU (faltam 5)
+t=   1  P2 chegou
+t=   3  P3 chegou
+t=   4  P1 preemptado (faltam 1)
+t=   4  troca de contexto P1 -> P2
+t=   5  P2 entra na CPU (faltam 4)
+t=   7  P2 preemptado (faltam 2)
+t=   7  troca de contexto P2 -> P1
+t=   8  P1 entra na CPU (faltam 1)
+t=   9  P1 terminou (ESTOUROU o deadline 8)
+t=   9  troca de contexto P1 -> P2
+t=  10  P2 entra na CPU (faltam 2)
+t=  12  P2 terminou (deadline OK)
+t=  12  troca de contexto P2 -> P3
+t=  13  P3 entra na CPU (faltam 2)
+t=  15  P3 terminou (deadline OK)
+
+id     cheg exec dead prio  inicio(s)        term  esp turn  deadline_ok?
+P1        0    5    8    2  0,8                 9    4    9  NAO (estourou)
+P2        1    4   12    1  5,10               12    7   11  sim
+P3        3    2   20    3  13                 15   10   12  sim
+
+turnaround medio   : 10.67
+espera media       : 7.00
+throughput         : 0.200 processos/u.t.
+CPU ociosa         : 26.7% (inclui sobrecarga)
+trocas de contexto : 4
+preempcoes         : 2
+deadlines estourados: 1
+tempo total        : 15 u.t.
+

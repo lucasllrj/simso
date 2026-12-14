@@ -1,0 +1,493 @@
+<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'>
+<title>Simulador de Escalonamento</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:1100px;margin:20px auto;padding:0 16px;color:#222}
+h2{margin-top:40px;border-bottom:2px solid #2e9e44}
+table{border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid #bbb;padding:4px 10px;text-align:center}th{background:#eee}
+.ok{color:#1d7a33;font-weight:bold}.estouro{color:#c62828;font-weight:bold}
+.gantt{overflow-x:auto}
+</style></head><body>
+<h1>Simulador de Escalonamento</h1>
+<p>Entrada: <b>casos/caso_base.txt</b> &middot; quantum = 2 &middot; sobrecarga = 1 &middot; fatia CFS = 1 &middot; seed = 42</p>
+<h2>FIFO / FCFS (nao preemptivo)</h2>
+<div class='gantt'><svg width='600' height='198' font-family='Arial' font-size='12'>
+<text x='52' y='31' text-anchor='end' font-weight='bold'>P1</text>
+<text x='52' y='63' text-anchor='end' font-weight='bold'>P2</text>
+<text x='52' y='95' text-anchor='end' font-weight='bold'>P3</text>
+<text x='52' y='127' text-anchor='end' font-weight='bold'>ociosa</text>
+<line x1='60' y1='10' x2='60' y2='138' stroke='#e2e2e2'/>
+<text x='60' y='153' text-anchor='middle'>0</text>
+<line x1='100' y1='10' x2='100' y2='138' stroke='#e2e2e2'/>
+<text x='100' y='153' text-anchor='middle'>1</text>
+<line x1='140' y1='10' x2='140' y2='138' stroke='#e2e2e2'/>
+<text x='140' y='153' text-anchor='middle'>2</text>
+<line x1='180' y1='10' x2='180' y2='138' stroke='#e2e2e2'/>
+<text x='180' y='153' text-anchor='middle'>3</text>
+<line x1='220' y1='10' x2='220' y2='138' stroke='#e2e2e2'/>
+<text x='220' y='153' text-anchor='middle'>4</text>
+<line x1='260' y1='10' x2='260' y2='138' stroke='#e2e2e2'/>
+<text x='260' y='153' text-anchor='middle'>5</text>
+<line x1='300' y1='10' x2='300' y2='138' stroke='#e2e2e2'/>
+<text x='300' y='153' text-anchor='middle'>6</text>
+<line x1='340' y1='10' x2='340' y2='138' stroke='#e2e2e2'/>
+<text x='340' y='153' text-anchor='middle'>7</text>
+<line x1='380' y1='10' x2='380' y2='138' stroke='#e2e2e2'/>
+<text x='380' y='153' text-anchor='middle'>8</text>
+<line x1='420' y1='10' x2='420' y2='138' stroke='#e2e2e2'/>
+<text x='420' y='153' text-anchor='middle'>9</text>
+<line x1='460' y1='10' x2='460' y2='138' stroke='#e2e2e2'/>
+<text x='460' y='153' text-anchor='middle'>10</text>
+<line x1='500' y1='10' x2='500' y2='138' stroke='#e2e2e2'/>
+<text x='500' y='153' text-anchor='middle'>11</text>
+<line x1='540' y1='10' x2='540' y2='138' stroke='#e2e2e2'/>
+<text x='540' y='153' text-anchor='middle'>12</text>
+<line x1='580' y1='10' x2='580' y2='138' stroke='#e2e2e2'/>
+<text x='580' y='153' text-anchor='middle'>13</text>
+<rect x='60' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='100' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='140' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='180' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='220' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='260' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='300' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='340' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='380' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='420' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='460' y='79' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='500' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='540' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<line x1='380' y1='11' x2='380' y2='41' stroke='black' stroke-width='3'/>
+<line x1='540' y1='43' x2='540' y2='73' stroke='black' stroke-width='3'/>
+<rect x='60' y='170' width='14' height='14' fill='#2e9e44'/><text x='78' y='182'>execucao</text>
+<rect x='160' y='170' width='14' height='14' fill='#d63a3a'/><text x='178' y='182'>sobrecarga</text>
+<rect x='270' y='170' width='14' height='14' fill='#8c8c8c'/><text x='288' y='182'>estouro de deadline</text>
+<rect x='430' y='170' width='14' height='14' fill='#dddddd'/><text x='448' y='182'>CPU ociosa</text>
+<line x1='540' y1='169' x2='540' y2='185' stroke='black' stroke-width='3'/><text x='548' y='182'>deadline</text>
+</svg></div>
+<table><tr><th>id</th><th>chegada</th><th>execucao</th><th>deadline</th><th>prioridade</th><th>inicio(s)</th><th>termino</th><th>espera</th><th>turnaround</th><th>deadline ok?</th></tr>
+<tr><td>P1</td><td>0</td><td>5</td><td>8</td><td>2</td><td>0</td><td>5</td><td>0</td><td>5</td><td class='ok'>sim</td></tr>
+<tr><td>P2</td><td>1</td><td>4</td><td>12</td><td>1</td><td>6</td><td>10</td><td>5</td><td>9</td><td class='ok'>sim</td></tr>
+<tr><td>P3</td><td>3</td><td>2</td><td>20</td><td>3</td><td>11</td><td>13</td><td>8</td><td>10</td><td class='ok'>sim</td></tr>
+</table>
+<p>Turnaround medio: <b>8.00</b> &middot; Espera media: <b>4.33</b> &middot; Throughput: <b>0.2308</b> proc/u.t. &middot; CPU ociosa: <b>15.38%</b> &middot; Trocas de contexto: <b>2</b> &middot; Preempcoes: <b>0</b> &middot; Deadlines estourados: <b>0 de 3</b></p>
+<h2>SJF - Shortest Job First (nao preemptivo)</h2>
+<div class='gantt'><svg width='600' height='198' font-family='Arial' font-size='12'>
+<text x='52' y='31' text-anchor='end' font-weight='bold'>P1</text>
+<text x='52' y='63' text-anchor='end' font-weight='bold'>P2</text>
+<text x='52' y='95' text-anchor='end' font-weight='bold'>P3</text>
+<text x='52' y='127' text-anchor='end' font-weight='bold'>ociosa</text>
+<line x1='60' y1='10' x2='60' y2='138' stroke='#e2e2e2'/>
+<text x='60' y='153' text-anchor='middle'>0</text>
+<line x1='100' y1='10' x2='100' y2='138' stroke='#e2e2e2'/>
+<text x='100' y='153' text-anchor='middle'>1</text>
+<line x1='140' y1='10' x2='140' y2='138' stroke='#e2e2e2'/>
+<text x='140' y='153' text-anchor='middle'>2</text>
+<line x1='180' y1='10' x2='180' y2='138' stroke='#e2e2e2'/>
+<text x='180' y='153' text-anchor='middle'>3</text>
+<line x1='220' y1='10' x2='220' y2='138' stroke='#e2e2e2'/>
+<text x='220' y='153' text-anchor='middle'>4</text>
+<line x1='260' y1='10' x2='260' y2='138' stroke='#e2e2e2'/>
+<text x='260' y='153' text-anchor='middle'>5</text>
+<line x1='300' y1='10' x2='300' y2='138' stroke='#e2e2e2'/>
+<text x='300' y='153' text-anchor='middle'>6</text>
+<line x1='340' y1='10' x2='340' y2='138' stroke='#e2e2e2'/>
+<text x='340' y='153' text-anchor='middle'>7</text>
+<line x1='380' y1='10' x2='380' y2='138' stroke='#e2e2e2'/>
+<text x='380' y='153' text-anchor='middle'>8</text>
+<line x1='420' y1='10' x2='420' y2='138' stroke='#e2e2e2'/>
+<text x='420' y='153' text-anchor='middle'>9</text>
+<line x1='460' y1='10' x2='460' y2='138' stroke='#e2e2e2'/>
+<text x='460' y='153' text-anchor='middle'>10</text>
+<line x1='500' y1='10' x2='500' y2='138' stroke='#e2e2e2'/>
+<text x='500' y='153' text-anchor='middle'>11</text>
+<line x1='540' y1='10' x2='540' y2='138' stroke='#e2e2e2'/>
+<text x='540' y='153' text-anchor='middle'>12</text>
+<line x1='580' y1='10' x2='580' y2='138' stroke='#e2e2e2'/>
+<text x='580' y='153' text-anchor='middle'>13</text>
+<rect x='60' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='100' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='140' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='180' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='220' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='260' y='79' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='300' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='340' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='380' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='420' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='460' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='500' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='540' y='47' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<line x1='380' y1='11' x2='380' y2='41' stroke='black' stroke-width='3'/>
+<line x1='540' y1='43' x2='540' y2='73' stroke='black' stroke-width='3'/>
+<rect x='60' y='170' width='14' height='14' fill='#2e9e44'/><text x='78' y='182'>execucao</text>
+<rect x='160' y='170' width='14' height='14' fill='#d63a3a'/><text x='178' y='182'>sobrecarga</text>
+<rect x='270' y='170' width='14' height='14' fill='#8c8c8c'/><text x='288' y='182'>estouro de deadline</text>
+<rect x='430' y='170' width='14' height='14' fill='#dddddd'/><text x='448' y='182'>CPU ociosa</text>
+<line x1='540' y1='169' x2='540' y2='185' stroke='black' stroke-width='3'/><text x='548' y='182'>deadline</text>
+</svg></div>
+<table><tr><th>id</th><th>chegada</th><th>execucao</th><th>deadline</th><th>prioridade</th><th>inicio(s)</th><th>termino</th><th>espera</th><th>turnaround</th><th>deadline ok?</th></tr>
+<tr><td>P1</td><td>0</td><td>5</td><td>8</td><td>2</td><td>0</td><td>5</td><td>0</td><td>5</td><td class='ok'>sim</td></tr>
+<tr><td>P2</td><td>1</td><td>4</td><td>12</td><td>1</td><td>9</td><td>13</td><td>8</td><td>12</td><td class='estouro'>NAO</td></tr>
+<tr><td>P3</td><td>3</td><td>2</td><td>20</td><td>3</td><td>6</td><td>8</td><td>3</td><td>5</td><td class='ok'>sim</td></tr>
+</table>
+<p>Turnaround medio: <b>7.33</b> &middot; Espera media: <b>3.67</b> &middot; Throughput: <b>0.2308</b> proc/u.t. &middot; CPU ociosa: <b>15.38%</b> &middot; Trocas de contexto: <b>2</b> &middot; Preempcoes: <b>0</b> &middot; Deadlines estourados: <b>1 de 3</b></p>
+<h2>Round-Robin (preemptivo)</h2>
+<div class='gantt'><svg width='720' height='198' font-family='Arial' font-size='12'>
+<text x='52' y='31' text-anchor='end' font-weight='bold'>P1</text>
+<text x='52' y='63' text-anchor='end' font-weight='bold'>P2</text>
+<text x='52' y='95' text-anchor='end' font-weight='bold'>P3</text>
+<text x='52' y='127' text-anchor='end' font-weight='bold'>ociosa</text>
+<line x1='60' y1='10' x2='60' y2='138' stroke='#e2e2e2'/>
+<text x='60' y='153' text-anchor='middle'>0</text>
+<line x1='100' y1='10' x2='100' y2='138' stroke='#e2e2e2'/>
+<text x='100' y='153' text-anchor='middle'>1</text>
+<line x1='140' y1='10' x2='140' y2='138' stroke='#e2e2e2'/>
+<text x='140' y='153' text-anchor='middle'>2</text>
+<line x1='180' y1='10' x2='180' y2='138' stroke='#e2e2e2'/>
+<text x='180' y='153' text-anchor='middle'>3</text>
+<line x1='220' y1='10' x2='220' y2='138' stroke='#e2e2e2'/>
+<text x='220' y='153' text-anchor='middle'>4</text>
+<line x1='260' y1='10' x2='260' y2='138' stroke='#e2e2e2'/>
+<text x='260' y='153' text-anchor='middle'>5</text>
+<line x1='300' y1='10' x2='300' y2='138' stroke='#e2e2e2'/>
+<text x='300' y='153' text-anchor='middle'>6</text>
+<line x1='340' y1='10' x2='340' y2='138' stroke='#e2e2e2'/>
+<text x='340' y='153' text-anchor='middle'>7</text>
+<line x1='380' y1='10' x2='380' y2='138' stroke='#e2e2e2'/>
+<text x='380' y='153' text-anchor='middle'>8</text>
+<line x1='420' y1='10' x2='420' y2='138' stroke='#e2e2e2'/>
+<text x='420' y='153' text-anchor='middle'>9</text>
+<line x1='460' y1='10' x2='460' y2='138' stroke='#e2e2e2'/>
+<text x='460' y='153' text-anchor='middle'>10</text>
+<line x1='500' y1='10' x2='500' y2='138' stroke='#e2e2e2'/>
+<text x='500' y='153' text-anchor='middle'>11</text>
+<line x1='540' y1='10' x2='540' y2='138' stroke='#e2e2e2'/>
+<text x='540' y='153' text-anchor='middle'>12</text>
+<line x1='580' y1='10' x2='580' y2='138' stroke='#e2e2e2'/>
+<text x='580' y='153' text-anchor='middle'>13</text>
+<line x1='620' y1='10' x2='620' y2='138' stroke='#e2e2e2'/>
+<text x='620' y='153' text-anchor='middle'>14</text>
+<line x1='660' y1='10' x2='660' y2='138' stroke='#e2e2e2'/>
+<text x='660' y='153' text-anchor='middle'>15</text>
+<line x1='700' y1='10' x2='700' y2='138' stroke='#e2e2e2'/>
+<text x='700' y='153' text-anchor='middle'>16</text>
+<rect x='60' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='100' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='140' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='180' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='220' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='260' y='15' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='300' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='340' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='380' y='79' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='420' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='460' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='500' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='540' y='47' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<rect x='580' y='47' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<rect x='620' y='15' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='660' y='15' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<line x1='380' y1='11' x2='380' y2='41' stroke='black' stroke-width='3'/>
+<line x1='540' y1='43' x2='540' y2='73' stroke='black' stroke-width='3'/>
+<rect x='60' y='170' width='14' height='14' fill='#2e9e44'/><text x='78' y='182'>execucao</text>
+<rect x='160' y='170' width='14' height='14' fill='#d63a3a'/><text x='178' y='182'>sobrecarga</text>
+<rect x='270' y='170' width='14' height='14' fill='#8c8c8c'/><text x='288' y='182'>estouro de deadline</text>
+<rect x='430' y='170' width='14' height='14' fill='#dddddd'/><text x='448' y='182'>CPU ociosa</text>
+<line x1='540' y1='169' x2='540' y2='185' stroke='black' stroke-width='3'/><text x='548' y='182'>deadline</text>
+</svg></div>
+<table><tr><th>id</th><th>chegada</th><th>execucao</th><th>deadline</th><th>prioridade</th><th>inicio(s)</th><th>termino</th><th>espera</th><th>turnaround</th><th>deadline ok?</th></tr>
+<tr><td>P1</td><td>0</td><td>5</td><td>8</td><td>2</td><td>0, 6, 15</td><td>16</td><td>11</td><td>16</td><td class='estouro'>NAO</td></tr>
+<tr><td>P2</td><td>1</td><td>4</td><td>12</td><td>1</td><td>3, 12</td><td>14</td><td>9</td><td>13</td><td class='estouro'>NAO</td></tr>
+<tr><td>P3</td><td>3</td><td>2</td><td>20</td><td>3</td><td>9</td><td>11</td><td>6</td><td>8</td><td class='ok'>sim</td></tr>
+</table>
+<p>Turnaround medio: <b>12.33</b> &middot; Espera media: <b>8.67</b> &middot; Throughput: <b>0.1875</b> proc/u.t. &middot; CPU ociosa: <b>31.25%</b> &middot; Trocas de contexto: <b>5</b> &middot; Preempcoes: <b>3</b> &middot; Deadlines estourados: <b>2 de 3</b></p>
+<h2>Prioridades (preemptivo)</h2>
+<div class='gantt'><svg width='640' height='198' font-family='Arial' font-size='12'>
+<text x='52' y='31' text-anchor='end' font-weight='bold'>P1</text>
+<text x='52' y='63' text-anchor='end' font-weight='bold'>P2</text>
+<text x='52' y='95' text-anchor='end' font-weight='bold'>P3</text>
+<text x='52' y='127' text-anchor='end' font-weight='bold'>ociosa</text>
+<line x1='60' y1='10' x2='60' y2='138' stroke='#e2e2e2'/>
+<text x='60' y='153' text-anchor='middle'>0</text>
+<line x1='100' y1='10' x2='100' y2='138' stroke='#e2e2e2'/>
+<text x='100' y='153' text-anchor='middle'>1</text>
+<line x1='140' y1='10' x2='140' y2='138' stroke='#e2e2e2'/>
+<text x='140' y='153' text-anchor='middle'>2</text>
+<line x1='180' y1='10' x2='180' y2='138' stroke='#e2e2e2'/>
+<text x='180' y='153' text-anchor='middle'>3</text>
+<line x1='220' y1='10' x2='220' y2='138' stroke='#e2e2e2'/>
+<text x='220' y='153' text-anchor='middle'>4</text>
+<line x1='260' y1='10' x2='260' y2='138' stroke='#e2e2e2'/>
+<text x='260' y='153' text-anchor='middle'>5</text>
+<line x1='300' y1='10' x2='300' y2='138' stroke='#e2e2e2'/>
+<text x='300' y='153' text-anchor='middle'>6</text>
+<line x1='340' y1='10' x2='340' y2='138' stroke='#e2e2e2'/>
+<text x='340' y='153' text-anchor='middle'>7</text>
+<line x1='380' y1='10' x2='380' y2='138' stroke='#e2e2e2'/>
+<text x='380' y='153' text-anchor='middle'>8</text>
+<line x1='420' y1='10' x2='420' y2='138' stroke='#e2e2e2'/>
+<text x='420' y='153' text-anchor='middle'>9</text>
+<line x1='460' y1='10' x2='460' y2='138' stroke='#e2e2e2'/>
+<text x='460' y='153' text-anchor='middle'>10</text>
+<line x1='500' y1='10' x2='500' y2='138' stroke='#e2e2e2'/>
+<text x='500' y='153' text-anchor='middle'>11</text>
+<line x1='540' y1='10' x2='540' y2='138' stroke='#e2e2e2'/>
+<text x='540' y='153' text-anchor='middle'>12</text>
+<line x1='580' y1='10' x2='580' y2='138' stroke='#e2e2e2'/>
+<text x='580' y='153' text-anchor='middle'>13</text>
+<line x1='620' y1='10' x2='620' y2='138' stroke='#e2e2e2'/>
+<text x='620' y='153' text-anchor='middle'>14</text>
+<rect x='60' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='100' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='140' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='180' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='220' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='260' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='300' y='15' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='340' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='380' y='15' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<rect x='420' y='15' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<rect x='460' y='15' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<rect x='500' y='79' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='540' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='580' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<line x1='380' y1='11' x2='380' y2='41' stroke='black' stroke-width='3'/>
+<line x1='540' y1='43' x2='540' y2='73' stroke='black' stroke-width='3'/>
+<rect x='60' y='170' width='14' height='14' fill='#2e9e44'/><text x='78' y='182'>execucao</text>
+<rect x='160' y='170' width='14' height='14' fill='#d63a3a'/><text x='178' y='182'>sobrecarga</text>
+<rect x='270' y='170' width='14' height='14' fill='#8c8c8c'/><text x='288' y='182'>estouro de deadline</text>
+<rect x='430' y='170' width='14' height='14' fill='#dddddd'/><text x='448' y='182'>CPU ociosa</text>
+<line x1='540' y1='169' x2='540' y2='185' stroke='black' stroke-width='3'/><text x='548' y='182'>deadline</text>
+</svg></div>
+<table><tr><th>id</th><th>chegada</th><th>execucao</th><th>deadline</th><th>prioridade</th><th>inicio(s)</th><th>termino</th><th>espera</th><th>turnaround</th><th>deadline ok?</th></tr>
+<tr><td>P1</td><td>0</td><td>5</td><td>8</td><td>2</td><td>0, 7</td><td>11</td><td>6</td><td>11</td><td class='estouro'>NAO</td></tr>
+<tr><td>P2</td><td>1</td><td>4</td><td>12</td><td>1</td><td>2</td><td>6</td><td>1</td><td>5</td><td class='ok'>sim</td></tr>
+<tr><td>P3</td><td>3</td><td>2</td><td>20</td><td>3</td><td>12</td><td>14</td><td>9</td><td>11</td><td class='ok'>sim</td></tr>
+</table>
+<p>Turnaround medio: <b>9.00</b> &middot; Espera media: <b>5.33</b> &middot; Throughput: <b>0.2143</b> proc/u.t. &middot; CPU ociosa: <b>21.43%</b> &middot; Trocas de contexto: <b>3</b> &middot; Preempcoes: <b>1</b> &middot; Deadlines estourados: <b>1 de 3</b></p>
+<h2>EDF - Earliest Deadline First (preemptivo)</h2>
+<div class='gantt'><svg width='600' height='198' font-family='Arial' font-size='12'>
+<text x='52' y='31' text-anchor='end' font-weight='bold'>P1</text>
+<text x='52' y='63' text-anchor='end' font-weight='bold'>P2</text>
+<text x='52' y='95' text-anchor='end' font-weight='bold'>P3</text>
+<text x='52' y='127' text-anchor='end' font-weight='bold'>ociosa</text>
+<line x1='60' y1='10' x2='60' y2='138' stroke='#e2e2e2'/>
+<text x='60' y='153' text-anchor='middle'>0</text>
+<line x1='100' y1='10' x2='100' y2='138' stroke='#e2e2e2'/>
+<text x='100' y='153' text-anchor='middle'>1</text>
+<line x1='140' y1='10' x2='140' y2='138' stroke='#e2e2e2'/>
+<text x='140' y='153' text-anchor='middle'>2</text>
+<line x1='180' y1='10' x2='180' y2='138' stroke='#e2e2e2'/>
+<text x='180' y='153' text-anchor='middle'>3</text>
+<line x1='220' y1='10' x2='220' y2='138' stroke='#e2e2e2'/>
+<text x='220' y='153' text-anchor='middle'>4</text>
+<line x1='260' y1='10' x2='260' y2='138' stroke='#e2e2e2'/>
+<text x='260' y='153' text-anchor='middle'>5</text>
+<line x1='300' y1='10' x2='300' y2='138' stroke='#e2e2e2'/>
+<text x='300' y='153' text-anchor='middle'>6</text>
+<line x1='340' y1='10' x2='340' y2='138' stroke='#e2e2e2'/>
+<text x='340' y='153' text-anchor='middle'>7</text>
+<line x1='380' y1='10' x2='380' y2='138' stroke='#e2e2e2'/>
+<text x='380' y='153' text-anchor='middle'>8</text>
+<line x1='420' y1='10' x2='420' y2='138' stroke='#e2e2e2'/>
+<text x='420' y='153' text-anchor='middle'>9</text>
+<line x1='460' y1='10' x2='460' y2='138' stroke='#e2e2e2'/>
+<text x='460' y='153' text-anchor='middle'>10</text>
+<line x1='500' y1='10' x2='500' y2='138' stroke='#e2e2e2'/>
+<text x='500' y='153' text-anchor='middle'>11</text>
+<line x1='540' y1='10' x2='540' y2='138' stroke='#e2e2e2'/>
+<text x='540' y='153' text-anchor='middle'>12</text>
+<line x1='580' y1='10' x2='580' y2='138' stroke='#e2e2e2'/>
+<text x='580' y='153' text-anchor='middle'>13</text>
+<rect x='60' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='100' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='140' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='180' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='220' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='260' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='300' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='340' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='380' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='420' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='460' y='79' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='500' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='540' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<line x1='380' y1='11' x2='380' y2='41' stroke='black' stroke-width='3'/>
+<line x1='540' y1='43' x2='540' y2='73' stroke='black' stroke-width='3'/>
+<rect x='60' y='170' width='14' height='14' fill='#2e9e44'/><text x='78' y='182'>execucao</text>
+<rect x='160' y='170' width='14' height='14' fill='#d63a3a'/><text x='178' y='182'>sobrecarga</text>
+<rect x='270' y='170' width='14' height='14' fill='#8c8c8c'/><text x='288' y='182'>estouro de deadline</text>
+<rect x='430' y='170' width='14' height='14' fill='#dddddd'/><text x='448' y='182'>CPU ociosa</text>
+<line x1='540' y1='169' x2='540' y2='185' stroke='black' stroke-width='3'/><text x='548' y='182'>deadline</text>
+</svg></div>
+<table><tr><th>id</th><th>chegada</th><th>execucao</th><th>deadline</th><th>prioridade</th><th>inicio(s)</th><th>termino</th><th>espera</th><th>turnaround</th><th>deadline ok?</th></tr>
+<tr><td>P1</td><td>0</td><td>5</td><td>8</td><td>2</td><td>0</td><td>5</td><td>0</td><td>5</td><td class='ok'>sim</td></tr>
+<tr><td>P2</td><td>1</td><td>4</td><td>12</td><td>1</td><td>6</td><td>10</td><td>5</td><td>9</td><td class='ok'>sim</td></tr>
+<tr><td>P3</td><td>3</td><td>2</td><td>20</td><td>3</td><td>11</td><td>13</td><td>8</td><td>10</td><td class='ok'>sim</td></tr>
+</table>
+<p>Turnaround medio: <b>8.00</b> &middot; Espera media: <b>4.33</b> &middot; Throughput: <b>0.2308</b> proc/u.t. &middot; CPU ociosa: <b>15.38%</b> &middot; Trocas de contexto: <b>2</b> &middot; Preempcoes: <b>0</b> &middot; Deadlines estourados: <b>0 de 3</b></p>
+<h2>CFS-Sim - Completely Fair Scheduler simplificado</h2>
+<div class='gantt'><svg width='920' height='198' font-family='Arial' font-size='12'>
+<text x='52' y='31' text-anchor='end' font-weight='bold'>P1</text>
+<text x='52' y='63' text-anchor='end' font-weight='bold'>P2</text>
+<text x='52' y='95' text-anchor='end' font-weight='bold'>P3</text>
+<text x='52' y='127' text-anchor='end' font-weight='bold'>ociosa</text>
+<line x1='60' y1='10' x2='60' y2='138' stroke='#e2e2e2'/>
+<text x='60' y='153' text-anchor='middle'>0</text>
+<line x1='100' y1='10' x2='100' y2='138' stroke='#e2e2e2'/>
+<text x='100' y='153' text-anchor='middle'>1</text>
+<line x1='140' y1='10' x2='140' y2='138' stroke='#e2e2e2'/>
+<text x='140' y='153' text-anchor='middle'>2</text>
+<line x1='180' y1='10' x2='180' y2='138' stroke='#e2e2e2'/>
+<text x='180' y='153' text-anchor='middle'>3</text>
+<line x1='220' y1='10' x2='220' y2='138' stroke='#e2e2e2'/>
+<text x='220' y='153' text-anchor='middle'>4</text>
+<line x1='260' y1='10' x2='260' y2='138' stroke='#e2e2e2'/>
+<text x='260' y='153' text-anchor='middle'>5</text>
+<line x1='300' y1='10' x2='300' y2='138' stroke='#e2e2e2'/>
+<text x='300' y='153' text-anchor='middle'>6</text>
+<line x1='340' y1='10' x2='340' y2='138' stroke='#e2e2e2'/>
+<text x='340' y='153' text-anchor='middle'>7</text>
+<line x1='380' y1='10' x2='380' y2='138' stroke='#e2e2e2'/>
+<text x='380' y='153' text-anchor='middle'>8</text>
+<line x1='420' y1='10' x2='420' y2='138' stroke='#e2e2e2'/>
+<text x='420' y='153' text-anchor='middle'>9</text>
+<line x1='460' y1='10' x2='460' y2='138' stroke='#e2e2e2'/>
+<text x='460' y='153' text-anchor='middle'>10</text>
+<line x1='500' y1='10' x2='500' y2='138' stroke='#e2e2e2'/>
+<text x='500' y='153' text-anchor='middle'>11</text>
+<line x1='540' y1='10' x2='540' y2='138' stroke='#e2e2e2'/>
+<text x='540' y='153' text-anchor='middle'>12</text>
+<line x1='580' y1='10' x2='580' y2='138' stroke='#e2e2e2'/>
+<text x='580' y='153' text-anchor='middle'>13</text>
+<line x1='620' y1='10' x2='620' y2='138' stroke='#e2e2e2'/>
+<text x='620' y='153' text-anchor='middle'>14</text>
+<line x1='660' y1='10' x2='660' y2='138' stroke='#e2e2e2'/>
+<text x='660' y='153' text-anchor='middle'>15</text>
+<line x1='700' y1='10' x2='700' y2='138' stroke='#e2e2e2'/>
+<text x='700' y='153' text-anchor='middle'>16</text>
+<line x1='740' y1='10' x2='740' y2='138' stroke='#e2e2e2'/>
+<text x='740' y='153' text-anchor='middle'>17</text>
+<line x1='780' y1='10' x2='780' y2='138' stroke='#e2e2e2'/>
+<text x='780' y='153' text-anchor='middle'>18</text>
+<line x1='820' y1='10' x2='820' y2='138' stroke='#e2e2e2'/>
+<text x='820' y='153' text-anchor='middle'>19</text>
+<line x1='860' y1='10' x2='860' y2='138' stroke='#e2e2e2'/>
+<text x='860' y='153' text-anchor='middle'>20</text>
+<line x1='900' y1='10' x2='900' y2='138' stroke='#e2e2e2'/>
+<text x='900' y='153' text-anchor='middle'>21</text>
+<rect x='60' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='100' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='140' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='180' y='15' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='220' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='260' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='300' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='340' y='15' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='380' y='15' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<rect x='420' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='460' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='500' y='79' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='540' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='580' y='15' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='620' y='15' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<rect x='660' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='700' y='47' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<rect x='740' y='79' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='780' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='820' y='15' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='860' y='15' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<line x1='380' y1='11' x2='380' y2='41' stroke='black' stroke-width='3'/>
+<line x1='540' y1='43' x2='540' y2='73' stroke='black' stroke-width='3'/>
+<line x1='860' y1='75' x2='860' y2='105' stroke='black' stroke-width='3'/>
+<rect x='60' y='170' width='14' height='14' fill='#2e9e44'/><text x='78' y='182'>execucao</text>
+<rect x='160' y='170' width='14' height='14' fill='#d63a3a'/><text x='178' y='182'>sobrecarga</text>
+<rect x='270' y='170' width='14' height='14' fill='#8c8c8c'/><text x='288' y='182'>estouro de deadline</text>
+<rect x='430' y='170' width='14' height='14' fill='#dddddd'/><text x='448' y='182'>CPU ociosa</text>
+<line x1='540' y1='169' x2='540' y2='185' stroke='black' stroke-width='3'/><text x='548' y='182'>deadline</text>
+</svg></div>
+<table><tr><th>id</th><th>chegada</th><th>execucao</th><th>deadline</th><th>prioridade</th><th>inicio(s)</th><th>termino</th><th>espera</th><th>turnaround</th><th>deadline ok?</th></tr>
+<tr><td>P1</td><td>0</td><td>5</td><td>8</td><td>2</td><td>0, 4, 8, 14, 20</td><td>21</td><td>16</td><td>21</td><td class='estouro'>NAO</td></tr>
+<tr><td>P2</td><td>1</td><td>4</td><td>12</td><td>1</td><td>2, 6, 10, 16</td><td>17</td><td>12</td><td>16</td><td class='estouro'>NAO</td></tr>
+<tr><td>P3</td><td>3</td><td>2</td><td>20</td><td>3</td><td>12, 18</td><td>19</td><td>14</td><td>16</td><td class='ok'>sim</td></tr>
+</table>
+<p>Turnaround medio: <b>17.67</b> &middot; Espera media: <b>14.00</b> &middot; Throughput: <b>0.1429</b> proc/u.t. &middot; CPU ociosa: <b>47.62%</b> &middot; Trocas de contexto: <b>10</b> &middot; Preempcoes: <b>8</b> &middot; Deadlines estourados: <b>2 de 3</b></p>
+<h2>Autoral - EAU (Escalonador Adaptativo por Urgencia)</h2>
+<div class='gantt'><svg width='680' height='198' font-family='Arial' font-size='12'>
+<text x='52' y='31' text-anchor='end' font-weight='bold'>P1</text>
+<text x='52' y='63' text-anchor='end' font-weight='bold'>P2</text>
+<text x='52' y='95' text-anchor='end' font-weight='bold'>P3</text>
+<text x='52' y='127' text-anchor='end' font-weight='bold'>ociosa</text>
+<line x1='60' y1='10' x2='60' y2='138' stroke='#e2e2e2'/>
+<text x='60' y='153' text-anchor='middle'>0</text>
+<line x1='100' y1='10' x2='100' y2='138' stroke='#e2e2e2'/>
+<text x='100' y='153' text-anchor='middle'>1</text>
+<line x1='140' y1='10' x2='140' y2='138' stroke='#e2e2e2'/>
+<text x='140' y='153' text-anchor='middle'>2</text>
+<line x1='180' y1='10' x2='180' y2='138' stroke='#e2e2e2'/>
+<text x='180' y='153' text-anchor='middle'>3</text>
+<line x1='220' y1='10' x2='220' y2='138' stroke='#e2e2e2'/>
+<text x='220' y='153' text-anchor='middle'>4</text>
+<line x1='260' y1='10' x2='260' y2='138' stroke='#e2e2e2'/>
+<text x='260' y='153' text-anchor='middle'>5</text>
+<line x1='300' y1='10' x2='300' y2='138' stroke='#e2e2e2'/>
+<text x='300' y='153' text-anchor='middle'>6</text>
+<line x1='340' y1='10' x2='340' y2='138' stroke='#e2e2e2'/>
+<text x='340' y='153' text-anchor='middle'>7</text>
+<line x1='380' y1='10' x2='380' y2='138' stroke='#e2e2e2'/>
+<text x='380' y='153' text-anchor='middle'>8</text>
+<line x1='420' y1='10' x2='420' y2='138' stroke='#e2e2e2'/>
+<text x='420' y='153' text-anchor='middle'>9</text>
+<line x1='460' y1='10' x2='460' y2='138' stroke='#e2e2e2'/>
+<text x='460' y='153' text-anchor='middle'>10</text>
+<line x1='500' y1='10' x2='500' y2='138' stroke='#e2e2e2'/>
+<text x='500' y='153' text-anchor='middle'>11</text>
+<line x1='540' y1='10' x2='540' y2='138' stroke='#e2e2e2'/>
+<text x='540' y='153' text-anchor='middle'>12</text>
+<line x1='580' y1='10' x2='580' y2='138' stroke='#e2e2e2'/>
+<text x='580' y='153' text-anchor='middle'>13</text>
+<line x1='620' y1='10' x2='620' y2='138' stroke='#e2e2e2'/>
+<text x='620' y='153' text-anchor='middle'>14</text>
+<line x1='660' y1='10' x2='660' y2='138' stroke='#e2e2e2'/>
+<text x='660' y='153' text-anchor='middle'>15</text>
+<rect x='60' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='100' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='140' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='180' y='15' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='220' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='260' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='300' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='340' y='15' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='380' y='15' width='40' height='22' fill='#8c8c8c' stroke='white'/>
+<rect x='420' y='47' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='460' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='500' y='47' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='540' y='79' width='40' height='22' fill='#d63a3a' stroke='white'/>
+<rect x='580' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<rect x='620' y='79' width='40' height='22' fill='#2e9e44' stroke='white'/>
+<line x1='380' y1='11' x2='380' y2='41' stroke='black' stroke-width='3'/>
+<line x1='540' y1='43' x2='540' y2='73' stroke='black' stroke-width='3'/>
+<rect x='60' y='170' width='14' height='14' fill='#2e9e44'/><text x='78' y='182'>execucao</text>
+<rect x='160' y='170' width='14' height='14' fill='#d63a3a'/><text x='178' y='182'>sobrecarga</text>
+<rect x='270' y='170' width='14' height='14' fill='#8c8c8c'/><text x='288' y='182'>estouro de deadline</text>
+<rect x='430' y='170' width='14' height='14' fill='#dddddd'/><text x='448' y='182'>CPU ociosa</text>
+<line x1='540' y1='169' x2='540' y2='185' stroke='black' stroke-width='3'/><text x='548' y='182'>deadline</text>
+</svg></div>
+<table><tr><th>id</th><th>chegada</th><th>execucao</th><th>deadline</th><th>prioridade</th><th>inicio(s)</th><th>termino</th><th>espera</th><th>turnaround</th><th>deadline ok?</th></tr>
+<tr><td>P1</td><td>0</td><td>5</td><td>8</td><td>2</td><td>0, 8</td><td>9</td><td>4</td><td>9</td><td class='estouro'>NAO</td></tr>
+<tr><td>P2</td><td>1</td><td>4</td><td>12</td><td>1</td><td>5, 10</td><td>12</td><td>7</td><td>11</td><td class='ok'>sim</td></tr>
+<tr><td>P3</td><td>3</td><td>2</td><td>20</td><td>3</td><td>13</td><td>15</td><td>10</td><td>12</td><td class='ok'>sim</td></tr>
+</table>
+<p>Turnaround medio: <b>10.67</b> &middot; Espera media: <b>7.00</b> &middot; Throughput: <b>0.2000</b> proc/u.t. &middot; CPU ociosa: <b>26.67%</b> &middot; Trocas de contexto: <b>4</b> &middot; Preempcoes: <b>2</b> &middot; Deadlines estourados: <b>1 de 3</b></p>
+<h2>Comparativo</h2>
+<table><tr><th>algoritmo</th><th>turnaround medio</th><th>espera media</th><th>throughput</th><th>CPU ociosa</th><th>trocas</th><th>preempcoes</th><th>deadlines estourados</th></tr>
+<tr><td>FIFO / FCFS (nao preemptivo)</td><td>8.00</td><td>4.33</td><td>0.2308</td><td>15.38%</td><td>2</td><td>0</td><td>0 de 3</td></tr>
+<tr><td>SJF - Shortest Job First (nao preemptivo)</td><td>7.33</td><td>3.67</td><td>0.2308</td><td>15.38%</td><td>2</td><td>0</td><td>1 de 3</td></tr>
+<tr><td>Round-Robin (preemptivo)</td><td>12.33</td><td>8.67</td><td>0.1875</td><td>31.25%</td><td>5</td><td>3</td><td>2 de 3</td></tr>
+<tr><td>Prioridades (preemptivo)</td><td>9.00</td><td>5.33</td><td>0.2143</td><td>21.43%</td><td>3</td><td>1</td><td>1 de 3</td></tr>
+<tr><td>EDF - Earliest Deadline First (preemptivo)</td><td>8.00</td><td>4.33</td><td>0.2308</td><td>15.38%</td><td>2</td><td>0</td><td>0 de 3</td></tr>
+<tr><td>CFS-Sim - Completely Fair Scheduler simplificado</td><td>17.67</td><td>14.00</td><td>0.1429</td><td>47.62%</td><td>10</td><td>8</td><td>2 de 3</td></tr>
+<tr><td>Autoral - EAU (Escalonador Adaptativo por Urgencia)</td><td>10.67</td><td>7.00</td><td>0.2000</td><td>26.67%</td><td>4</td><td>2</td><td>1 de 3</td></tr>
+</table>
+</body></html>

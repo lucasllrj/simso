@@ -1,0 +1,8 @@
+# Caso base do enunciado (sem memoria virtual)
+quantum 2
+sobrecarga 1
+seed 42
+#         id  chegada  execucao  deadline  prioridade
+processo  P1  0        5         8         2
+processo  P2  1        4         12        1
+processo  P3  3        2         20        3
